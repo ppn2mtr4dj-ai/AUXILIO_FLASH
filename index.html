@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auxílio Flash - Painel</title>
+    <style>
+        :root {
+            --primary-color: #ffcc00;
+            --bg-dark: #0f0f0f;
+            --sidebar-bg: #1a1a1a;
+            --accent-color: #333;
+            --text-color: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Barra Lateral */
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid var(--primary-color);
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            color: var(--primary-color);
+            font-style: italic;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        .menu-btn {
+            padding: 15px 20px;
+            border: none;
+            background: none;
+            color: white;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-btn:hover, .menu-btn.active {
+            background-color: var(--accent-color);
+            border-left: 4px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* Conteúdo Principal */
+        .content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .tab-content {
+            display: none;
+            width: 100%;
+            max-width: 500px;
+            background: var(--sidebar-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+
+        /* Elementos de Interface */
+        .option-group {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-color);
+        }
+
+        .range-slider {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-action {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--primary-color);
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-action:hover {
+            background-color: #e6b800;
+        }
+
+        span.value {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Lateral -->
+    <div class="sidebar">
+        <h2>AUXÍLIO FLASH</h2>
+        <button class="menu-btn active" onclick="openTab(event, 'aimbot')">AIMBOT</button>
+        <button class="menu-btn" onclick="openTab(event, 'arma')">ARMA</button>
+        <button class="menu-btn" onclick="openTab(event, 'diversos')">DIVERSOS</button>
+        <button class="menu-btn" onclick="openTab(event, 'seguranca')">SEGURANÇA</button>
+        <button class="menu-btn" onclick="openTab(event, 'injecao')">INJEÇÃO</button>
+    </div>
+
+    <!-- Conteúdo das Abas -->
+    <div class="content">
+        
+        <!-- 1. AIMBOT -->
+        <div id="aimbot" class="tab-content active">
+            <h3>Configurações Aimbot</h3>
+            <div class="option-group">
+                <label>Ativar Aimbot 89%</label>
+                <input type="checkbox">
+            </div>
+            <div class="option-group">
+                <label>Aumentar Precisão</label>
+                <input type="checkbox">
+            </div>
+            <div class="option-group">
+                <label>Regularidade de Precisão</label>
+                <input type="checkbox">
+            </div>
+        </div>
+
+        <!-- 2. ARMA -->
+        <div id="arma" class="tab-content">
+            <h3>Atributos da Arma</h3>
+            <div class="option-group">
+                <label>Sem Recuo (No Recoil)</label>
+                <input type="checkbox">
+            </div>
+            <div class="option-group">
+                <label>Precisão Avançada</label>
+                <input type="checkbox">
+            </div>
+        </div>
+
+        <!-- 3. DIVERSOS -->
+        <div id="diversos" class="tab-content">
+            <h3>Sistema e Gráficos</h3>
+            <div class="option-group">
+                <label>Ativar 120 FPS</label>
+                <input type="checkbox">
+            </div>
+            <div class="option-group">
+                <label>Ativar Otimização</label>
+                <input type="checkbox">
+            </div>
+        </div>
+
+        <!-- 4. SEGURANÇA -->
+        <div id="seguranca" class="tab-content">
+            <h3>Proteção Antiban</h3>
+            <label>Regularidade de Proteção: <span id="prot-val" class="value">50</span></label>
+            <input type="range" min="1" max="100" value="50" class="range-slider" oninput="updateVal(this.value)">
+        </div>
+
+        <!-- 5. INJEÇÃO -->
+        <div id="injecao" class="tab-content">
+            <h3>Injetar no Jogo</h3>
+            <button class="btn-action">ABRIR FF NORMAL</button>
+            <button class="btn-action">ABRIR FF MAX</button>
+        </div>
+
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, menuBtn;
+            
+            // Esconde todos os conteúdos
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            // Remove a classe active de todos os botões
+            menuBtn = document.getElementsByClassName("menu-btn");
+            for (i = 0; i < menuBtn.length; i++) {
+                menuBtn[i].className = menuBtn[i].className.replace(" active", "");
+            }
+
+            // Mostra a aba atual e adiciona classe active ao botão
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        function updateVal(val) {
+            document.getElementById('prot-val').innerHTML = val;
+        }
+    </script>
+</body>
+</html>
